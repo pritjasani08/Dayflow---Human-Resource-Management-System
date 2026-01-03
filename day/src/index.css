@@ -1,0 +1,616 @@
+/* Neo-Brutalist Typography - @import must be first */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=Black+Ops+One&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Neo-Brutalist Design System - High Contrast & Hard Edges */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    /* Primary - Deep Navy Blue (#0c1326) */
+    --primary: 220 56% 10%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft Teal (comfortable complement) */
+    --secondary: 195 45% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted - Light Gray (comfortable for backgrounds) */
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Accent - Soft Blue (comfortable highlight) */
+    --accent: 210 60% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Comfortable Green */
+    --success: 145 55% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Comfortable Amber */
+    --warning: 38 75% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    /* Info - Comfortable Blue */
+    --info: 205 65% 50%;
+    --info-foreground: 0 0% 100%;
+
+    /* Brutalist Borders - Thick Black */
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+
+    /* No Border Radius - Hard Edges */
+    --radius: 0px;
+    
+    /* Border Width */
+    --border-width: 3px;
+
+    /* Sidebar - Deep Navy (#0c1326) */
+    --sidebar-background: 220 56% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 210 60% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 195 45% 35%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 40% 20%;
+    --sidebar-ring: 210 60% 55%;
+
+    /* Brutalist Hard Shadows - No Blur, Offset Bottom-Right */
+    --shadow-hard-sm: 2px 2px 0px 0px #000000;
+    --shadow-hard-md: 4px 4px 0px 0px #000000;
+    --shadow-hard-lg: 6px 6px 0px 0px #000000;
+    --shadow-hard-xl: 8px 8px 0px 0px #000000;
+    --shadow-hard-hover: 8px 8px 0px 0px #000000;
+  }
+
+  .dark {
+    /* Dark Mode - Comfortable Deep Blue Theme */
+    --background: 220 56% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 56% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 56% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 210 60% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 195 45% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 30% 18%;
+    --muted-foreground: 220 15% 70%;
+
+    --accent: 210 60% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 55% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 75% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --info: 205 65% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 40% 25%;
+    --input: 220 40% 25%;
+    --ring: 210 60% 55%;
+
+    --sidebar-background: 220 56% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 210 60% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 195 45% 35%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 40% 25%;
+    --sidebar-ring: 210 60% 55%;
+
+    /* Dark mode shadows - subtle borders */
+    --shadow-hard-sm: 2px 2px 0px 0px rgba(255, 255, 255, 0.1);
+    --shadow-hard-md: 4px 4px 0px 0px rgba(255, 255, 255, 0.15);
+    --shadow-hard-lg: 6px 6px 0px 0px rgba(255, 255, 255, 0.2);
+    --shadow-hard-xl: 8px 8px 0px 0px rgba(255, 255, 255, 0.25);
+    --shadow-hard-hover: 8px 8px 0px 0px rgba(255, 255, 255, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    line-height: 1.6;
+    /* No smooth transitions - instant brutalist changes */
+  }
+
+  .dark body {
+    color: hsl(var(--foreground));
+  }
+
+  .dark p,
+  .dark span,
+  .dark div,
+  .dark label,
+  .dark td,
+  .dark th {
+    color: hsl(var(--foreground));
+  }
+
+  .dark .text-muted-foreground {
+    color: hsl(var(--muted-foreground)) !important;
+  }
+
+  /* Improve contrast for all text elements in dark mode */
+  .dark {
+    --text-contrast: 0.95;
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4,
+  .dark h5,
+  .dark h6 {
+    color: hsl(220 14% 98%);
+    font-weight: 600;
+  }
+
+  .dark p {
+    color: hsl(220 14% 95%);
+  }
+
+  .dark .text-sm {
+    color: hsl(220 14% 90%);
+  }
+
+  .dark .text-xs {
+    color: hsl(220 14% 85%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', 'Black Ops One', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  
+  /* Monospaced font for data */
+  code, pre, .mono, .data-text {
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+}
+
+@layer components {
+  .dayflow-card {
+    @apply bg-card border p-6;
+    border-width: var(--border-width);
+    border-color: hsl(var(--border));
+    border-style: solid;
+    box-shadow: var(--shadow-hard-md);
+    /* No border radius - hard edges */
+    border-radius: 0;
+    transition: box-shadow 0.1s ease, transform 0.1s ease;
+  }
+
+  /* Light mode: white card with black border */
+  :not(.dark) .dayflow-card {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border));
+  }
+
+  /* Dark mode: dark card with white border */
+  .dark .dayflow-card {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border));
+  }
+
+  .dayflow-card-hover {
+    @apply dayflow-card;
+    transition: box-shadow 0.1s ease, transform 0.1s ease;
+  }
+
+  .dayflow-card-hover:hover {
+    box-shadow: var(--shadow-hard-hover);
+    transform: translate(-2px, -2px);
+    /* Aggressive hover - moves up and left */
+  }
+
+  .dayflow-stat-card {
+    @apply bg-card border p-5;
+    border-width: var(--border-width);
+    border-color: hsl(var(--border));
+    border-style: solid;
+    box-shadow: var(--shadow-hard-sm);
+    border-radius: 0;
+    position: relative;
+    transition: box-shadow 0.1s ease, transform 0.1s ease;
+  }
+
+  .dayflow-stat-card:hover {
+    box-shadow: var(--shadow-hard-md);
+    transform: translate(-2px, -2px);
+  }
+
+  /* Ensure stat cards use proper dark mode colors */
+  .dark .dayflow-stat-card {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border));
+  }
+
+
+  .dayflow-sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 text-sidebar-foreground;
+    border: var(--border-width) solid transparent;
+    border-radius: 0;
+    position: relative;
+    transition: background-color 0.1s ease, border-color 0.1s ease;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .dayflow-sidebar-item:hover {
+    background: hsl(var(--sidebar-accent));
+    color: hsl(var(--sidebar-accent-foreground));
+    border-color: hsl(var(--sidebar-border));
+    border-left-width: calc(var(--border-width) * 2);
+  }
+
+  .dayflow-sidebar-item.active {
+    background: hsl(var(--sidebar-primary));
+    color: hsl(var(--sidebar-primary-foreground));
+    border: var(--border-width) solid hsl(var(--sidebar-border));
+    border-left-width: calc(var(--border-width) * 3);
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  .dayflow-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-bold;
+    border: var(--border-width) solid hsl(var(--border));
+    border-radius: 0;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  .dayflow-badge-success {
+    @apply dayflow-badge;
+    background: hsl(var(--success));
+    color: hsl(var(--success-foreground));
+    border-color: hsl(var(--border));
+  }
+
+  .dayflow-badge-warning {
+    @apply dayflow-badge;
+    background: hsl(var(--warning));
+    color: hsl(var(--warning-foreground));
+    border-color: hsl(var(--border));
+  }
+
+  .dayflow-badge-destructive {
+    @apply dayflow-badge;
+    background: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+    border-color: hsl(var(--border));
+  }
+
+  .dayflow-badge-info {
+    @apply dayflow-badge;
+    background: hsl(var(--info));
+    color: hsl(var(--info-foreground));
+    border-color: hsl(var(--border));
+  }
+
+  .dayflow-badge-muted {
+    @apply dayflow-badge;
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+    border-color: hsl(var(--border));
+  }
+
+  .dayflow-input {
+    @apply w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary;
+  }
+
+  .dark .dayflow-input {
+    color: hsl(220 14% 98%);
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--input));
+  }
+
+  .dark .dayflow-input::placeholder {
+    color: hsl(220 9% 70%);
+  }
+
+  .dayflow-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: var(--border-width) solid hsl(var(--border));
+    box-shadow: var(--shadow-hard-sm);
+    border-radius: 0;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: box-shadow 0.1s ease, transform 0.1s ease;
+    cursor: pointer;
+  }
+
+  .dayflow-btn-primary:hover {
+    box-shadow: var(--shadow-hard-md);
+    transform: translate(-2px, -2px);
+    background: hsl(var(--primary));
+  }
+
+  .dayflow-btn-primary:active {
+    box-shadow: var(--shadow-hard-sm);
+    transform: translate(0, 0);
+  }
+
+  .dayflow-btn-primary:focus {
+    outline: none;
+    background: hsl(var(--accent));
+    border-color: hsl(var(--border));
+    box-shadow: var(--shadow-hard-md);
+  }
+
+  .dayflow-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold;
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border: var(--border-width) solid hsl(var(--border));
+    box-shadow: var(--shadow-hard-sm);
+    border-radius: 0;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: box-shadow 0.1s ease, transform 0.1s ease;
+    cursor: pointer;
+  }
+
+  .dayflow-btn-secondary:hover {
+    box-shadow: var(--shadow-hard-md);
+    transform: translate(-2px, -2px);
+  }
+
+  .dayflow-btn-secondary:active {
+    box-shadow: var(--shadow-hard-sm);
+    transform: translate(0, 0);
+  }
+
+  .dayflow-btn-secondary:focus {
+    outline: none;
+    background: hsl(var(--accent));
+    border-color: hsl(var(--border));
+    box-shadow: var(--shadow-hard-md);
+  }
+
+  .dayflow-table {
+    @apply w-full text-sm;
+  }
+
+  .dayflow-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-muted/50;
+  }
+
+  .dark .dayflow-table th {
+    color: hsl(220 14% 90%);
+    background-color: hsl(var(--muted) / 0.6);
+  }
+
+  .dayflow-table td {
+    @apply px-4 py-4 border-b border-border;
+  }
+
+  .dark .dayflow-table td {
+    color: hsl(220 14% 95%);
+  }
+
+  .dayflow-table tr:hover td {
+    @apply bg-muted/30;
+  }
+
+  .dark .dayflow-table tr:hover td {
+    background-color: hsl(var(--muted) / 0.4);
+  }
+
+  .dayflow-avatar {
+    @apply w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold;
+  }
+
+  .dayflow-avatar-lg {
+    @apply w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xl font-semibold;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.6s ease-out;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.4s ease-out;
+  }
+
+  .animate-rotate-in {
+    animation: rotateIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes slideDown {
+    from { 
+      opacity: 0; 
+      transform: translateY(-20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes slideInRight {
+    from { 
+      opacity: 0; 
+      transform: translateX(30px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateX(0); 
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.9); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.3) translateY(20px);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px hsl(var(--primary) / 0.3), 0 0 10px hsl(var(--primary) / 0.2);
+    }
+    to {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 30px hsl(var(--primary) / 0.3);
+    }
+  }
+
+  @keyframes rotateIn {
+    from {
+      opacity: 0;
+      transform: rotate(-10deg) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Stagger animations for children */
+  .stagger-children > * {
+    animation: slideUp 0.5s ease-out backwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+}
